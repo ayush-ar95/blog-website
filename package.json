@@ -1,0 +1,28 @@
+{
+  "name": "blog-website",
+  "version": "1.0.0",
+  "description": "It is a SSR project.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayush-ar95/blog-website.git"
+  },
+  "author": "ayush ranjan",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ayush-ar95/blog-website/issues"
+  },
+  "homepage": "https://github.com/ayush-ar95/blog-website#readme",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
