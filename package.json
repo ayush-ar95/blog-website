@@ -20,7 +20,8 @@
   "homepage": "https://github.com/ayush-ar95/blog-website#readme",
   "dependencies": {
     "ejs": "^7.0.2",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "mongoose": "^9.13.4"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
