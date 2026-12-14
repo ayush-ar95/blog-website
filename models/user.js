@@ -1,5 +1,6 @@
 const { Schema, model } = require("mongoose");
 const { createHmac, randomBytes } = require("crypto"); // used to hash the password before saving to database.
+const { createTokenForUser } = require("../services/authentication");
 
 const userSchema = new Schema({
     fullName: {
@@ -50,7 +51,7 @@ userSchema.pre("save", function () {
 });
 
 // this is used to verify the hased password with entered password at the time of signin by the user (as we can't read hashed password);
-userSchema.static("matchPassword", async function (email, password) {
+userSchema.static("matchPasswordAndGenerateToken", async function (email, password) {
     const user = await this.findOne({ email });
     if (!user) throw new Error("User not found!");
     const salt = user.salt;
@@ -62,7 +63,8 @@ userSchema.static("matchPassword", async function (email, password) {
 
     if (hashedPassword !== userProvidedHash) throw new Errr("Incorrect Password");
 
-    return user;
+    const token = createTokenForUser(user);
+    return token;
 });
 
 const User = model("user", userSchema);

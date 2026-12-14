@@ -15,14 +15,25 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="#">Home</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Add blog</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Logout</a>
-                    </li>
+                    <% if (locals.user) { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Add blog</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Logout</a>
+                        </li>
+                    <% } %>
+                    
                 </ul>
             </div>
         </dialog>
     </div>
 </nav>
+
+<% if (locals.error) { %>
+    <div class="container mt-6">
+        <div class="alert theme-danger" role="alert">
+            <%= locals.error %>
+        </div>
+    </div>
+    <% } %>
