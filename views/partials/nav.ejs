@@ -17,13 +17,19 @@
                     </li>
                     <% if (locals.user) { %>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Add blog</a>
+                            <a class="nav-link" href="/blog/add-new">Add blog</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Logout</a>
+                            <a class="nav-link" href="/user/logout">Logout</a>
                         </li>
-                    <% } %>
-                    
+                    <% } else {%>
+                    <li class="nav-item">
+                            <a class="nav-link" href="/user/signup">Create Account</a>
+                        </li>
+                    <li class="nav-item">
+                            <a class="nav-link" href="/user/signin">Signin</a>
+                        </li>
+                    <%} %>
                 </ul>
             </div>
         </dialog>
@@ -36,4 +42,4 @@
             <%= locals.error %>
         </div>
     </div>
-    <% } %>
+<% } %>

@@ -11,6 +11,10 @@ router.get("/signup", (req, res) => {
     return res.render("signup");
 });
 
+router.get("/logout",(req, res)=>{
+    res.clearCookie("token").redirect("/");
+})
+
 router.post("/signin", async (req, res) => {
     const { email, password } = req.body;
     try {

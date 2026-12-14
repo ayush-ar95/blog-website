@@ -8,7 +8,20 @@
 
 <body>
     <%- include('./partials/nav') %>
-    <%= JSON.stringify(user) %>
+    
+    <div class="container mt-5">
+        <% blogs.forEach(blog => { %>
+            <section class="card mt-5" style="max-width: 320px">
+                <img src="blog.coverImageURL" class="card-img-top">
+                <div class="card-body">
+                    <h4 class="card-title"><%= blog.title %></h4>
+                    <a href="#" class="btn-solid theme-primary">Go somewhere</a>
+                </div>
+            </section>
+        <% }) %>
+    </div>
+
+
     <%- include('./partials/scripts') %>
 </body>
 
