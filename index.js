@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const path = require("path");
 const mongoose = require("mongoose");
@@ -10,9 +12,9 @@ const Blog = require("./models/blog");
 const { checkForAuthenticationCookie } = require("./middlewares/authentication");
 
 const app = express();
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
 
-mongoose.connect("mongodb://localhost:27017/blog-website")
+mongoose.connect(process.env.MONGO_URL)
     .then((error) => console.log("MongoDb connected"));
 
 app.set("view engine", "ejs");
@@ -29,7 +31,7 @@ app.get("/", async (req, res) => {
     const allBlogs = await Blog.find({});
     res.render("home", {
         user: req.user,
-        blogs:allBlogs,
+        blogs: allBlogs,
     });
 });
 
