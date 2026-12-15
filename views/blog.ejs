@@ -24,6 +24,30 @@
             <%= blog.createdBy.fullName %>
         </div>
 
+        <div class="container mt-3 mb-10">
+            <h3>Comments (<%= comments.length %>)</h3>
+            <% if (locals.user) { %>
+                <form action="/blog/comment/<%= blog._id %>" method="post">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" name="content" placeholder="Enter Your comment." />
+                        <button class="btn btn-sm btn-primary mt-3" type="submit">Add comment</button>
+                    </div>
+                </form>
+            <% } %>
+        </div>
+
+        <div class="container mt-3">
+            <% comments.forEach(comment=> { %>
+                <div>
+                    <img src="<%= comment.createdBy.profileImage %>" width="35px" />
+                    <%= comment.createdBy.fullName %>
+                        <pre><%= comment.content %></pre>
+                </div>
+            <% }) %>
+        </div>
+
+
+
     <%- include('./partials/scripts') %>
 </body>
 
