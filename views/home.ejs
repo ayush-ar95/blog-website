@@ -8,19 +8,24 @@
 
 <body>
     <%- include('./partials/nav') %>
-    
-    <div class="container mt-5">
-        <% blogs.forEach(blog => { %>
-            <section class="card mt-5" style="max-width: 320px">
-                <img src="blog.coverImageURL" class="card-img-top">
-                <div class="card-body">
-                    <h4 class="card-title"><%= blog.title %></h4>
-                    <a href="#" class="btn-solid theme-primary">Go somewhere</a>
-                </div>
-            </section>
-        <% }) %>
-    </div>
 
+        <div class="container mt-5">
+            <div class="row row-cols-3">
+                <% blogs.forEach(blog=> { %>
+                    <div class="col">
+                        <section class="card mt-5 col" style="width:18rem; max-width:320px">
+                            <img src="/<%= blog.coverImageURL %>" class="card-img-top">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <%= blog.title %>
+                                </h5>
+                                <a href="/blog/<%= blog._id %>" class="btn-solid theme-primary">View</a>
+                            </div>
+                        </section>
+                    </div>
+                    <% }) %>
+            </div>
+        </div>
 
     <%- include('./partials/scripts') %>
 </body>

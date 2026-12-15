@@ -1,4 +1,4 @@
-const {Router} = require("express");
+const { Router } = require("express");
 const multer = require("multer");
 const path = require("path");
 const router = Router();
@@ -19,21 +19,29 @@ const storage = multer.diskStorage({
 // upload instance of multer which we can use for storage.
 const upload = multer({ storage: storage })
 
-router.get("/add-new",(req,res)=>{
-    return res.render("addBlog",{
-        user: req.user,
-    });
+router.get("/add-new", (req, res) => {
+  return res.render("addBlog", {
+    user: req.user,
+  });
 });
 
-router.post("/",upload.single("coverImage"),async(req,res)=>{
-    const {title, body} = req.body;
-    const blog = await Blog.create({
-        title,
-        body,
-        createdBy:req.user._id,
-        coverImageURL:`uploads/${req.file.filename}`,
-    });
-    return res.redirect(`/blog/${blog._id}`);
+router.get("/:id", async (req, res) => {
+  const blog = await Blog.findById(req.params.id).populate("createdBy");
+  return res.render("blog", {
+    user: req.user,
+    blog,
+  });
+});
+
+router.post("/", upload.single("coverImage"), async (req, res) => {
+  const { title, body } = req.body;
+  const blog = await Blog.create({
+    title,
+    body,
+    createdBy: req.user._id,
+    coverImageURL: `uploads/${req.file.filename}`,
+  });
+  return res.redirect(`/blog/${blog._id}`);
 });
 
 module.exports = router;

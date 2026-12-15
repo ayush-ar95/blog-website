@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head') %>
+        <title>Blog</title>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+
+        <div class="container mt-5">
+            <h2>
+                <%= blog.title %>
+            </h2>
+            <img src="/<%= blog.coverImageURL %>" width="700px" class="mt-4" />
+            <pre class="mt-4">
+                <%= blog.body %>
+            </pre>
+        </div>
+
+        <div class="container mt-5">
+            <img src="<%= blog.createdBy.profileImage %>" width="35px" />
+            <%= blog.createdBy.fullName %>
+        </div>
+
+    <%- include('./partials/scripts') %>
+</body>
+
+</html>
